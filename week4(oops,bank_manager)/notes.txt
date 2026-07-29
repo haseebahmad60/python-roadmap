@@ -1,0 +1,480 @@
+==================================================
+PYTHON ROADMAP — WEEK 4 DAY 1
+OOP + BANK MANAGEMENT SYSTEM
+==================================================
+
+TOPICS LEARNED:
+- Object-Oriented Programming (OOP)
+- Classes
+- Objects
+- __init__()
+- self
+- Instance attributes
+- Instance methods
+- Default parameters
+- Objects referencing other objects
+- return vs print
+
+
+--------------------------------------------------
+1. CLASS
+--------------------------------------------------
+
+A class is a blueprint for creating objects.
+
+Example:
+
+class User:
+    pass
+
+User is the blueprint.
+
+Think:
+
+Class = Blueprint
+Object = Actual thing created from blueprint
+
+
+--------------------------------------------------
+2. OBJECT
+--------------------------------------------------
+
+An object is an instance of a class.
+
+Example:
+
+user1 = User("Haseeb", "haseeb@gmail.com")
+user2 = User("Ali", "ali@gmail.com")
+
+Both are User objects, but they are separate objects.
+
+They can contain different data.
+
+
+--------------------------------------------------
+3. __init__()
+--------------------------------------------------
+
+__init__ is a special method that automatically runs
+when an object is created.
+
+Example:
+
+class User:
+    def __init__(self, name, email):
+        self.name = name
+        self.email = email
+
+
+When we do:
+
+user1 = User("Haseeb", "haseeb@gmail.com")
+
+Python automatically calls __init__.
+
+
+--------------------------------------------------
+4. self
+--------------------------------------------------
+
+self means:
+
+"this particular object"
+
+Example:
+
+self.name = name
+
+If we create:
+
+user1 = User("Haseeb", "haseeb@gmail.com")
+user2 = User("Ali", "ali@gmail.com")
+
+Then:
+
+user1.name = "Haseeb"
+user2.name = "Ali"
+
+self allows each object to keep its own data.
+
+
+--------------------------------------------------
+5. INSTANCE ATTRIBUTES
+--------------------------------------------------
+
+Instance attributes are variables belonging to a
+particular object.
+
+Example:
+
+self.name
+self.email
+self.account_number
+self.balance_info
+
+In:
+
+def __init__(self, name, email):
+    self.name = name
+
+"name" is a parameter.
+
+"self.name" is an instance attribute.
+
+
+--------------------------------------------------
+6. INSTANCE METHODS
+--------------------------------------------------
+
+A method is a function that belongs to a class/object.
+
+Example:
+
+def display_info(self):
+    print(self.name)
+    print(self.email)
+
+Usage:
+
+user1.display_info()
+
+The method works with the data belonging to user1.
+
+
+--------------------------------------------------
+7. DEFAULT PARAMETERS
+--------------------------------------------------
+
+A parameter can have a default value.
+
+Example:
+
+def __init__(self, account_number, owner, balance_info=0.0):
+
+If we do:
+
+account1 = Account("ACC001", user1)
+
+balance_info automatically becomes:
+
+0.0
+
+
+But we can override it:
+
+account2 = Account("ACC002", user2, 100.0)
+
+Now account2 starts with 100.0.
+
+
+--------------------------------------------------
+8. OBJECTS CAN REFERENCE OTHER OBJECTS
+--------------------------------------------------
+
+This was the most important new concept today.
+
+We created a User object:
+
+user1 = User("Haseeb", "haseeb@gmail.com")
+
+Then passed the whole object into Account:
+
+account1 = Account("ACC001", user1, 500.0)
+
+Inside Account:
+
+self.owner = owner
+
+Therefore:
+
+account1.owner
+
+refers to the user1 object.
+
+
+Relationship:
+
+account1
+    |
+    +-- account_number
+    |
+    +-- balance_info
+    |
+    +-- owner -----> user1
+                      |
+                      +-- name
+                      +-- email
+
+
+Because owner contains a User object:
+
+account1.owner.name
+
+works.
+
+
+Read it from left to right:
+
+account1
+    -> owner
+        -> User object
+            -> name
+
+
+So:
+
+account1.owner.name
+
+can give:
+
+"Haseeb"
+
+
+The User and Account classes can be completely
+separate.
+
+They become connected because we PASS a User object
+to an Account object.
+
+
+--------------------------------------------------
+9. WHY self.owner.name WORKS
+--------------------------------------------------
+
+Inside Account we wrote:
+
+self.owner = owner
+
+If owner is:
+
+user1
+
+then effectively:
+
+self.owner -> user1
+
+Since user1 has:
+
+user1.name
+
+we can access:
+
+self.owner.name
+
+
+IMPORTANT:
+
+"owner" is NOT a special Python keyword.
+
+We created that attribute ourselves.
+
+We could have written:
+
+self.customer = owner
+
+Then we would use:
+
+self.customer.name
+
+
+--------------------------------------------------
+10. RETURN VS PRINT
+--------------------------------------------------
+
+Example:
+
+def get_balance(self):
+    return self.balance_info
+
+return sends a value back to the caller.
+
+Usage:
+
+balance = account1.get_balance()
+
+or:
+
+print(account1.get_balance())
+
+
+display() prints information:
+
+def display(self):
+    print(...)
+
+
+get_balance() returns information:
+
+def get_balance(self):
+    return self.balance_info
+
+
+--------------------------------------------------
+11. NUMBERS VS STRINGS
+--------------------------------------------------
+
+This:
+
+100.0
+
+is a float/number.
+
+This:
+
+"100.0"
+
+is a string.
+
+For balances, use numbers:
+
+Account("ACC001", user1, 100.0)
+
+NOT:
+
+Account("ACC001", user1, "100.0")
+
+This matters because later we will perform:
+
+balance + deposit
+balance - withdrawal
+
+
+--------------------------------------------------
+12. OBJECT INDEPENDENCE
+--------------------------------------------------
+
+Objects created from the same class have their own
+instance attributes.
+
+Example:
+
+account1 = Account("001", user1, 500.0)
+account2 = Account("002", user2, 1000.0)
+
+account1.balance_info = 500.0
+account2.balance_info = 1000.0
+
+Changing account1's data does not automatically
+change account2's data.
+
+
+--------------------------------------------------
+TODAY'S PROJECT STRUCTURE
+--------------------------------------------------
+
+week4-bank-system/
+
+    main.py
+    models.py
+    storage.py
+
+    data/
+        bank.json
+
+
+For Day 1 we mainly worked with:
+
+models.py
+main.py
+
+
+--------------------------------------------------
+MODELS CREATED
+--------------------------------------------------
+
+User:
+- name
+- email
+- display_info()
+
+
+Account:
+- account_number
+- owner
+- balance_info
+- display()
+- get_balance()
+
+
+--------------------------------------------------
+KEY SYNTAX TO REMEMBER
+--------------------------------------------------
+
+Create class:
+
+class User:
+
+
+Constructor:
+
+def __init__(self, name):
+    self.name = name
+
+
+Create object:
+
+user1 = User("Haseeb")
+
+
+Access attribute:
+
+user1.name
+
+
+Call method:
+
+user1.display_info()
+
+
+Default parameter:
+
+balance=0.0
+
+
+Object inside another object:
+
+account1 = Account("001", user1)
+
+
+Access nested object attribute:
+
+account1.owner.name
+
+
+--------------------------------------------------
+QUICK REVISION
+--------------------------------------------------
+
+Class:
+Blueprint for objects.
+
+Object:
+An instance created from a class.
+
+__init__:
+Runs automatically when an object is created.
+
+self:
+Refers to the current/particular object.
+
+Instance attribute:
+Data belonging to a particular object.
+
+Instance method:
+A function belonging to a class that works with
+object data.
+
+Default parameter:
+A parameter that gets a value automatically if the
+caller doesn't provide one.
+
+Object relationship:
+One object can store/reference another object.
+
+account.owner.name:
+Get Account's owner object, then get that User's name.
+
+
+==================================================
+WEEK 4 DAY 1 COMPLETE
+==================================================
