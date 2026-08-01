@@ -92,6 +92,7 @@ class Account:
             transaction.display()
             print("-" * 40)
 
+
     def to_dict(self):
         return {
             "account_type": self.__class__.__name__,
@@ -130,8 +131,18 @@ class Bank:
         self.bank_name = bank_name
         self.accounts = []
 
+    def search_account(self, account_number):
+        """Search for an account in the bank by its account number."""
+        for account in self.accounts:
+            if account.account_number == account_number:
+                return account
+        return None
+
     def add_account(self, account):
+        if self.search_account(account.account_number):
+            raise ValueError("Account already exists")
         self.accounts.append(account)
+        print("Account added successfully")
 
     def display_all_accounts(self):
         if not self.accounts:
@@ -141,6 +152,22 @@ class Bank:
         for account in self.accounts:
             account.display()
             print("-" * 40)
+    def transfer_amount(self,from_account_number,to_account_number,amount):
+        sender_account=self.search_account(from_account_number)
+        receiver_account=self.search_account(to_account_number)
+        if sender_account is None:
+            raise ValueError("Sender account not found")
+        if receiver_account is None:
+            raise ValueError("Receiver account not found")
+        if amount<=0:
+            raise ValueError("Amount must be greater than zero")
+        if sender_account.balance<amount:
+            raise ValueError("Insufficient balance")
+        sender_account.withdraw(amount)
+        receiver_account.deposit(amount)
+        print(f"Amount[{amount}] transferred successfully from [{sender_account.owner.name}] to [{receiver_account.owner.name}]")
+       
+       
     
     def to_dict(self):
         """Convert Bank and all its Accounts into a dictionary format."""
@@ -173,6 +200,13 @@ class SavingsAccount(Account):
     def display(self):
         super().display()
         print(f"Interest Rate: {self.interest_rate}")
+    def apply_interest(self):
+        interest_amount=self.balance*self.interest_rate
+        if interest_amount>0:
+            self.deposit(interest_amount)
+            print(f"Interest[{interest_amount}] applied successfully")
+        else:
+            print("No interest to apply (zero balance or zero rate).")
 
     def to_dict(self):
       data=super().to_dict()

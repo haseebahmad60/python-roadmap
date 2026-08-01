@@ -3,36 +3,69 @@
     "accounts": [
         {
             "account_type": "SavingsAccount",
-            "account_number": "SAIRAJ006",
+            "account_number": "SAV001",
             "owner": {
                 "name": "Mohd Sairaj",
                 "email": "sairaj@gmail.com"
             },
-            "balance": 1900.0,
+            "balance": 1559.25,
             "transactions": [
                 {
-                    "transaction_id": "a89bfe86-f7b2-41c6-910c-bb0cf6dfbdad",
-                    "account_number": "SAIRAJ006",
-                    "transaction_type": "deposit",
-                    "amount": 500.0,
-                    "timestamp": "2026-08-01T14:07:19.934476"
+                    "transaction_id": "dc7d8628-6109-4fd4-9b17-f7e7a2531bdc",
+                    "account_number": "SAV001",
+                    "transaction_type": "withdrawal",
+                    "amount": 300.0,
+                    "timestamp": "2026-08-01T14:32:26.594428"
                 },
                 {
-                    "transaction_id": "3472355b-f648-4015-bb60-d84437260649",
-                    "account_number": "SAIRAJ006",
+                    "transaction_id": "2e794c08-c2d7-49d5-b4ec-858de10e2eda",
+                    "account_number": "SAV001",
                     "transaction_type": "deposit",
-                    "amount": 200.0,
-                    "timestamp": "2026-08-01T14:07:27.394306"
+                    "amount": 85.0,
+                    "timestamp": "2026-08-01T14:32:26.594428"
                 },
                 {
-                    "transaction_id": "03d40302-92d7-4e53-87fb-8f2762728da3",
-                    "account_number": "SAIRAJ006",
+                    "transaction_id": "bc667fe4-9cef-43b8-b1f2-354df1ecee4b",
+                    "account_number": "SAV001",
+                    "transaction_type": "withdrawal",
+                    "amount": 300.0,
+                    "timestamp": "2026-08-01T14:32:32.747308"
+                },
+                {
+                    "transaction_id": "cff944d2-c3d3-4229-bfd6-ea6ac9153b69",
+                    "account_number": "SAV001",
                     "transaction_type": "deposit",
-                    "amount": 200.0,
-                    "timestamp": "2026-08-01T14:07:59.929897"
+                    "amount": 74.25,
+                    "timestamp": "2026-08-01T14:32:32.747308"
                 }
             ],
             "interest_rate": 0.05
+        },
+        {
+            "account_type": "CurrentAccount",
+            "account_number": "CUR002",
+            "owner": {
+                "name": "Alice Smith",
+                "email": "alice@gmail.com"
+            },
+            "balance": 1100.0,
+            "transactions": [
+                {
+                    "transaction_id": "d13383b1-4873-4bc9-b15b-b2ef0365de24",
+                    "account_number": "CUR002",
+                    "transaction_type": "deposit",
+                    "amount": 300.0,
+                    "timestamp": "2026-08-01T14:32:26.594428"
+                },
+                {
+                    "transaction_id": "ec7d62d6-7818-4f0b-b960-eb6074c68855",
+                    "account_number": "CUR002",
+                    "transaction_type": "deposit",
+                    "amount": 300.0,
+                    "timestamp": "2026-08-01T14:32:32.747308"
+                }
+            ],
+            "overdraft_limit": 300.0
         }
     ]
 }
