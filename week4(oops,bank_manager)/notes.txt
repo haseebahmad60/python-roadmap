@@ -1,480 +1,778 @@
-==================================================
-PYTHON ROADMAP — WEEK 4 DAY 1
-OOP + BANK MANAGEMENT SYSTEM
-==================================================
+# 📒 WEEK 4 — OOP Python Notes
 
-TOPICS LEARNED:
-- Object-Oriented Programming (OOP)
-- Classes
-- Objects
-- __init__()
-- self
-- Instance attributes
-- Instance methods
-- Default parameters
-- Objects referencing other objects
-- return vs print
+## 🏦 Bank Management System
 
+---
 
---------------------------------------------------
-1. CLASS
---------------------------------------------------
+# 1. OOP Design
 
-A class is a blueprint for creating objects.
+The project consists of **6 main classes**.
 
-Example:
+```text
+Bank
+│
+├── Account
+│      │
+│      ├── SavingsAccount
+│      ├── CurrentAccount
+│      ├── User
+│      └── Transactions
+│
+└── Storage
+```
 
-class User:
-    pass
+Every class has **one responsibility**.
 
-User is the blueprint.
+---
 
-Think:
+# 2. Composition
 
-Class = Blueprint
-Object = Actual thing created from blueprint
-
-
---------------------------------------------------
-2. OBJECT
---------------------------------------------------
-
-An object is an instance of a class.
+Composition means **one object owns another object**.
 
 Example:
 
-user1 = User("Haseeb", "haseeb@gmail.com")
-user2 = User("Ali", "ali@gmail.com")
+```python
+class Account:
+    def __init__(self, owner):
+        self.owner = owner
+```
 
-Both are User objects, but they are separate objects.
+An Account **has a** User.
 
-They can contain different data.
+Similarly,
 
+```python
+self.transactions = []
+```
 
---------------------------------------------------
-3. __init__()
---------------------------------------------------
+An Account **has many** Transactions.
 
-__init__ is a special method that automatically runs
-when an object is created.
+Bank also **has many** Accounts.
 
-Example:
+Composition relationship:
 
-class User:
-    def __init__(self, name, email):
-        self.name = name
-        self.email = email
+```text
+Bank
+ └── Account
+      ├── User
+      └── Transactions
+```
 
+---
 
-When we do:
+# 3. Inheritance
 
-user1 = User("Haseeb", "haseeb@gmail.com")
-
-Python automatically calls __init__.
-
-
---------------------------------------------------
-4. self
---------------------------------------------------
-
-self means:
-
-"this particular object"
+Inheritance allows one class to reuse another.
 
 Example:
 
-self.name = name
+```python
+class SavingsAccount(Account):
+```
 
-If we create:
+and
 
-user1 = User("Haseeb", "haseeb@gmail.com")
-user2 = User("Ali", "ali@gmail.com")
+```python
+class CurrentAccount(Account):
+```
 
-Then:
+Both inherit:
 
-user1.name = "Haseeb"
-user2.name = "Ali"
+* deposit()
+* withdraw()
+* display()
+* balance property
 
-self allows each object to keep its own data.
+using
 
+```python
+super().__init__()
+```
 
---------------------------------------------------
-5. INSTANCE ATTRIBUTES
---------------------------------------------------
+---
 
-Instance attributes are variables belonging to a
-particular object.
+# 4. Encapsulation
 
-Example:
+Instead of
 
-self.name
-self.email
-self.account_number
-self.balance_info
+```python
+self.balance
+```
 
-In:
+we store
 
-def __init__(self, name, email):
-    self.name = name
+```python
+self._balance
+```
 
-"name" is a parameter.
+and expose
 
-"self.name" is an instance attribute.
-
-
---------------------------------------------------
-6. INSTANCE METHODS
---------------------------------------------------
-
-A method is a function that belongs to a class/object.
-
-Example:
-
-def display_info(self):
-    print(self.name)
-    print(self.email)
-
-Usage:
-
-user1.display_info()
-
-The method works with the data belonging to user1.
-
-
---------------------------------------------------
-7. DEFAULT PARAMETERS
---------------------------------------------------
-
-A parameter can have a default value.
+```python
+@property
+```
 
 Example:
 
-def __init__(self, account_number, owner, balance_info=0.0):
+```python
+@property
+def balance(self):
+    return self._balance
+```
 
-If we do:
+Setter:
 
-account1 = Account("ACC001", user1)
+```python
+@balance.setter
+```
 
-balance_info automatically becomes:
+validates data before changing it.
 
-0.0
+Benefit:
 
+```text
+No negative balance
+```
 
-But we can override it:
+---
 
-account2 = Account("ACC002", user2, 100.0)
+# 5. Properties
 
-Now account2 starts with 100.0.
+Property makes a method behave like an attribute.
 
+Instead of
 
---------------------------------------------------
-8. OBJECTS CAN REFERENCE OTHER OBJECTS
---------------------------------------------------
+```python
+account.get_balance()
+```
 
-This was the most important new concept today.
+we simply write
 
-We created a User object:
+```python
+account.balance
+```
 
-user1 = User("Haseeb", "haseeb@gmail.com")
+Behind the scenes,
 
-Then passed the whole object into Account:
+```python
+@property
+```
 
-account1 = Account("ACC001", user1, 500.0)
+runs automatically.
 
-Inside Account:
+---
 
-self.owner = owner
+# 6. Static Methods
 
-Therefore:
-
-account1.owner
-
-refers to the user1 object.
-
-
-Relationship:
-
-account1
-    |
-    +-- account_number
-    |
-    +-- balance_info
-    |
-    +-- owner -----> user1
-                      |
-                      +-- name
-                      +-- email
-
-
-Because owner contains a User object:
-
-account1.owner.name
-
-works.
-
-
-Read it from left to right:
-
-account1
-    -> owner
-        -> User object
-            -> name
-
-
-So:
-
-account1.owner.name
-
-can give:
-
-"Haseeb"
-
-
-The User and Account classes can be completely
-separate.
-
-They become connected because we PASS a User object
-to an Account object.
-
-
---------------------------------------------------
-9. WHY self.owner.name WORKS
---------------------------------------------------
-
-Inside Account we wrote:
-
-self.owner = owner
-
-If owner is:
-
-user1
-
-then effectively:
-
-self.owner -> user1
-
-Since user1 has:
-
-user1.name
-
-we can access:
-
-self.owner.name
-
-
-IMPORTANT:
-
-"owner" is NOT a special Python keyword.
-
-We created that attribute ourselves.
-
-We could have written:
-
-self.customer = owner
-
-Then we would use:
-
-self.customer.name
-
-
---------------------------------------------------
-10. RETURN VS PRINT
---------------------------------------------------
+Static methods belong to the class but don't need the object.
 
 Example:
 
-def get_balance(self):
-    return self.balance_info
+```python
+@staticmethod
+def validate_transaction(...):
+```
 
-return sends a value back to the caller.
+Uses:
 
-Usage:
+* validation
+* utility functions
 
-balance = account1.get_balance()
+No
 
-or:
+```python
+self
+```
 
-print(account1.get_balance())
+No
 
+```python
+cls
+```
 
-display() prints information:
+---
 
-def display(self):
-    print(...)
+# 7. Class Methods
 
-
-get_balance() returns information:
-
-def get_balance(self):
-    return self.balance_info
-
-
---------------------------------------------------
-11. NUMBERS VS STRINGS
---------------------------------------------------
-
-This:
-
-100.0
-
-is a float/number.
-
-This:
-
-"100.0"
-
-is a string.
-
-For balances, use numbers:
-
-Account("ACC001", user1, 100.0)
-
-NOT:
-
-Account("ACC001", user1, "100.0")
-
-This matters because later we will perform:
-
-balance + deposit
-balance - withdrawal
-
-
---------------------------------------------------
-12. OBJECT INDEPENDENCE
---------------------------------------------------
-
-Objects created from the same class have their own
-instance attributes.
+Class methods create objects.
 
 Example:
 
-account1 = Account("001", user1, 500.0)
-account2 = Account("002", user2, 1000.0)
+```python
+@classmethod
+def from_dict(...)
+```
 
-account1.balance_info = 500.0
-account2.balance_info = 1000.0
+Uses
 
-Changing account1's data does not automatically
-change account2's data.
+```python
+cls(...)
+```
 
+instead of
 
---------------------------------------------------
-TODAY'S PROJECT STRUCTURE
---------------------------------------------------
+```python
+Account(...)
+```
 
-week4-bank-system/
+Useful for rebuilding objects.
 
-    main.py
-    models.py
-    storage.py
+---
 
-    data/
-        bank.json
+# 8. Serialization
 
+Serialization means
 
-For Day 1 we mainly worked with:
+```text
+Object
 
-models.py
-main.py
+↓
 
+Dictionary
 
---------------------------------------------------
-MODELS CREATED
---------------------------------------------------
+↓
 
-User:
-- name
-- email
-- display_info()
+JSON
+```
 
+Done using
 
-Account:
-- account_number
-- owner
-- balance_info
-- display()
-- get_balance()
+```python
+to_dict()
+```
 
+Example
 
---------------------------------------------------
-KEY SYNTAX TO REMEMBER
---------------------------------------------------
+```python
+user.to_dict()
+```
 
-Create class:
+returns
 
-class User:
+```python
+{
+    "name": "...",
+    "email": "..."
+}
+```
 
+---
 
-Constructor:
+# 9. Deserialization
 
-def __init__(self, name):
-    self.name = name
+Reverse process.
 
+```text
+JSON
 
-Create object:
+↓
 
-user1 = User("Haseeb")
+Dictionary
 
+↓
 
-Access attribute:
+Object
+```
 
-user1.name
+Done using
 
+```python
+from_dict()
+```
 
-Call method:
+Example
 
-user1.display_info()
+```python
+User.from_dict(data)
+```
 
+returns
 
-Default parameter:
+```text
+User object
+```
 
-balance=0.0
+---
 
+# 10. Nested Object Reconstruction
 
-Object inside another object:
+Objects contain other objects.
 
-account1 = Account("001", user1)
+Example
 
+```text
+Bank
 
-Access nested object attribute:
+↓
 
-account1.owner.name
+Accounts
 
+↓
 
---------------------------------------------------
-QUICK REVISION
---------------------------------------------------
+User
 
-Class:
-Blueprint for objects.
+↓
 
-Object:
-An instance created from a class.
+Transactions
+```
 
-__init__:
-Runs automatically when an object is created.
+Loading order:
 
-self:
-Refers to the current/particular object.
+```text
+User
 
-Instance attribute:
-Data belonging to a particular object.
+↓
 
-Instance method:
-A function belonging to a class that works with
-object data.
+Account
 
-Default parameter:
-A parameter that gets a value automatically if the
-caller doesn't provide one.
+↓
 
-Object relationship:
-One object can store/reference another object.
+Transaction
 
-account.owner.name:
-Get Account's owner object, then get that User's name.
+↓
 
+Bank
+```
 
-==================================================
-WEEK 4 DAY 1 COMPLETE
-==================================================
+Never rebuild in reverse order.
+
+---
+
+# 11. Why Account.from_dict() Works
+
+Steps
+
+```text
+Load owner dictionary
+
+↓
+
+Create User
+
+↓
+
+Create Account
+
+↓
+
+Loop over transactions
+
+↓
+
+Create Transaction objects
+
+↓
+
+Append to account.transactions
+
+↓
+
+Return account
+```
+
+Never try
+
+```python
+transactions=...
+```
+
+inside constructor if constructor doesn't accept it.
+
+---
+
+# 12. UUID
+
+Every transaction has
+
+```python
+uuid.uuid4()
+```
+
+Benefits
+
+```text
+Unique ID
+
+Never duplicates
+```
+
+---
+
+# 13. Timestamp
+
+Created using
+
+```python
+datetime.now().isoformat()
+```
+
+Advantages
+
+```text
+Readable
+
+Sortable
+
+JSON friendly
+```
+
+---
+
+# 14. JSON Persistence
+
+Program before persistence
+
+```text
+Start
+
+↓
+
+Create objects
+
+↓
+
+Close
+
+↓
+
+Everything lost
+```
+
+After persistence
+
+```text
+Start
+
+↓
+
+Load JSON
+
+↓
+
+Objects rebuilt
+
+↓
+
+Work
+
+↓
+
+Save JSON
+
+↓
+
+Close
+```
+
+---
+
+# 15. Storage Layer
+
+storage.py has only two jobs.
+
+```text
+Save JSON
+
+Load JSON
+```
+
+No banking logic belongs here.
+
+---
+
+# 16. save_bank()
+
+Flow
+
+```text
+Bank object
+
+↓
+
+to_dict()
+
+↓
+
+json.dump()
+
+↓
+
+bank.json
+```
+
+---
+
+# 17. load_bank()
+
+Flow
+
+```text
+bank.json
+
+↓
+
+json.load()
+
+↓
+
+Dictionary
+
+↓
+
+Bank.from_dict()
+
+↓
+
+Bank object
+```
+
+---
+
+# 18. Error Handling
+
+Handle
+
+```python
+FileNotFoundError
+```
+
+Return
+
+```python
+Bank("Default Bank")
+```
+
+Handle
+
+```python
+json.JSONDecodeError
+```
+
+Return
+
+```python
+Bank("Default Bank")
+```
+
+Program should never crash.
+
+---
+
+# 19. Account Lookup
+
+Instead of
+
+```python
+for account in bank.accounts
+```
+
+everywhere,
+
+create
+
+```python
+find_account()
+```
+
+Benefits
+
+* reusable
+* cleaner
+* avoids duplicated code
+
+---
+
+# 20. Duplicate Account Protection
+
+Before
+
+```python
+accounts.append(...)
+```
+
+check
+
+```python
+find_account(...)
+```
+
+Raise
+
+```python
+ValueError
+```
+
+if duplicate exists.
+
+---
+
+# 21. Transfer Logic
+
+Never do
+
+```python
+balance -= amount
+```
+
+Reuse existing methods.
+
+Correct flow
+
+```text
+Find sender
+
+↓
+
+Find receiver
+
+↓
+
+sender.withdraw()
+
+↓
+
+receiver.deposit()
+```
+
+Benefits
+
+* validation reused
+* transactions recorded automatically
+
+---
+
+# 22. Why Reuse Methods?
+
+Bad
+
+```python
+balance -= amount
+```
+
+Good
+
+```python
+withdraw()
+deposit()
+```
+
+Reason
+
+```text
+One source of truth
+```
+
+No duplicated logic.
+
+---
+
+# 23. Clean main.py
+
+main.py should only coordinate.
+
+Flow
+
+```text
+Load Bank
+
+↓
+
+Create sample data (if needed)
+
+↓
+
+Call methods
+
+↓
+
+Display
+
+↓
+
+Save Bank
+```
+
+Business logic belongs inside classes.
+
+---
+
+# 24. OOP Principles Used
+
+✔ Classes
+
+✔ Objects
+
+✔ Constructors
+
+✔ Inheritance
+
+✔ Composition
+
+✔ Encapsulation
+
+✔ Properties
+
+✔ Static Methods
+
+✔ Class Methods
+
+✔ JSON Persistence
+
+✔ Exception Handling
+
+---
+
+# 25. Important Python Features Learned
+
+```python
+@property
+
+@staticmethod
+
+@classmethod
+
+super()
+
+uuid.uuid4()
+
+datetime.now()
+
+json.dump()
+
+json.load()
+
+try
+
+except
+
+raise ValueError
+```
+
+---
+
+# 26. Biggest Lessons Learned
+
+1. **Each class should have one responsibility.**
+2. **Reuse methods instead of duplicating logic.**
+3. **Store objects as dictionaries before saving to JSON.**
+4. **Rebuild nested objects in the correct order.**
+5. **Encapsulation protects data.**
+6. **Inheritance removes duplicate code.**
+7. **Composition models real-world relationships ("has-a").**
+8. **Persistence allows objects to survive after the program closes.**
+
+---
+
+# 🎯 Final Takeaway
+
+By completing this project, you built a complete object-oriented application that demonstrates:
+
+* Object-Oriented Programming (OOP)
+* Data validation
+* Inheritance and composition
+* Serialization and deserialization
+* JSON-based persistence
+* Error handling
+* Modular project structure
+* Reusable class design
+
+This is the first project in your roadmap that resembles a small real-world software application rather than a collection of isolated Python exercises.
