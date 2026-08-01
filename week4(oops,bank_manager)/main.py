@@ -1,58 +1,38 @@
-from models import User, Account, SavingsAccount, CurentAccount
+import os
+from models import Bank, User, SavingsAccount, CurrentAccount, Account
+from storage import Storage
 
-def test_bank_system():
-    print("--- Initializing Users and Accounts ---")
-    user = User("Mohd Sairaj", "sairaj@gmail.com")
+def main():
+    storage = Storage()
+    file_path = os.path.join("data", "bank.json")
     
-    # 1. Create account and read balance via property
-    print("\n1. Testing Account Creation & Reading Balance:")
-    account = Account("SAIRAJ006", user, 1000.0)
-    print(f"Account Owner: {account.owner.name}")
-    print(f"Initial Balance (Property): {account.balance}")
-
-    # 2. Deposit a valid amount
-    print("\n2. Testing Valid Deposit:")
-    account.deposit(500.0)
-    print(f"Balance after depositing 500: {account.balance}")
-
-    # 3. Withdraw a valid amount
-    print("\n3. Testing Valid Withdrawal:")
-    account.withdraw(300.0)
-    print(f"Balance after withdrawing 300: {account.balance}")
-
-    # 4. Try depositing zero or negative
-    print("\n4. Testing Invalid Deposit (zero/negative):")
-    try:
-        account.deposit(0)
-    except ValueError as e:
-        print(f"Caught expected error: {e}")
+    print("--- Loading Bank Data ---")
+    bank = storage.load_bank(file_path)
+    
+    if not bank.accounts:
+        print("No existing accounts found. Initializing a new account...")
+        # Create a new user and account
+        user = User("Mohd Sairaj", "sairaj@gmail.com")
+        account = SavingsAccount("SAIRAJ006", user, balance=1000.0, interest_rate=0.05)
         
-    try:
-        account.deposit(-50)
-    except ValueError as e:
-        print(f"Caught expected error: {e}")
-
-    # 5. Try withdrawing more than available balance
-    print("\n5. Testing Invalid Withdrawal (overdraft):")
-    try:
-        account.withdraw(2000.0)
-    except ValueError as e:
-        print(f"Caught expected error: {e}")
-    print(f"Balance remains: {account.balance}")
-
-    # 6. Try assigning a negative balance directly
-    print("\n6. Testing Direct Assignment of Negative Balance:")
-    try:
-        account.balance = -100.0
-    except ValueError as e:
-        print(f"Caught expected error: {e}")
-
-    # 7. Print User and Account as dictionaries
-    print("\n7. Testing Dictionary Conversion:")
-    print("User Dictionary:")
-    print(user.to_dict())
-    print("Account Dictionary:")
-    print(account.to_dict())
+        # Add to bank
+        bank.add_account(account)
+        
+        # Initial deposit
+        account.deposit(500.0)
+    else:
+        print("Existing accounts loaded successfully:")
+        bank.display_all_accounts()
+        
+        # Perform a deposit on the first account to modify data
+        first_account = bank.accounts[0]
+        print(f"\nPerforming transaction on account {first_account.account_number}...")
+        first_account.deposit(200.0)
+        first_account.display_transactions()
+        
+    print("\n--- Saving Bank Data ---")
+    storage.save_bank(bank, file_path)
+    print("Bank data saved successfully. Try running the program again to see updated balances!")
 
 if __name__ == "__main__":
-    test_bank_system()
+    main()
