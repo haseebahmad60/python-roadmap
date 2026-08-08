@@ -1,0 +1,26 @@
+# Week 5, Day 5: Password Hash Generator — Key Learnings
+
+## 1. Strings vs Bytes
+- Cryptographic functions (like `hashlib.sha256()`) operate on **bytes**, not high-level strings.
+- Converting a string to bytes requires `.encode("utf-8")`.
+- Converting bytes back to a readable string (e.g., after Base64 encoding) requires `.decode("utf-8")`.
+
+## 2. Hashing is One-Way
+- Hashing is NOT encryption. There is no decryption key to turn a digest back into a password.
+- Verification works by rehashing the user's input with the original salt and comparing the resulting digests.
+
+## 3. Cryptographically Secure Randomness (`secrets`)
+- Python's `random` module uses deterministic algorithms that are vulnerable to prediction.
+- For salts, API keys, and cryptographically secure tokens, always use the `secrets` module (specifically `secrets.token_bytes()`).
+
+## 4. Why Salts are Essential
+- Without a salt, identical passwords result in identical hashes.
+- Salts ensure that every hash in the database is unique, preventing attackers from identifying matching passwords across different user accounts.
+
+## 5. Hexdigest vs Digest
+- `.digest()` returns raw, unprintable bytes.
+- `.hexdigest()` formats the binary digest as a readable hexadecimal string (characters `0-9` and `a-f`).
+
+## 6. Base64 is Only Encoding
+- Base64 is a representation mechanism to convert raw binary bytes into printable text.
+- It does NOT provide security, encryption, or hashing. Anyone can easily decode Base64 back to raw bytes.
