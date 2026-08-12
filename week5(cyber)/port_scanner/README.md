@@ -1,54 +1,39 @@
-# 🛡️ Python Port Scanner (Part 2)
+# TCP Port Scanner
 
-A lightweight Python command-line utility built as part of the Python Roadmap (Week 5, Day 3). This tool validates network targets (IP addresses or domain names), retrieves key information about the IP, scans a range of TCP ports, displays open ports, and handles interruptions gracefully.
+An educational command-line scanner that resolves a hostname or accepts an IP address, validates a TCP port range, and checks each port with a timed socket connection.
 
-## 🚀 Features
+## Responsible use
 
-- **Hostname Resolution**: Automatically resolves domain names (e.g., `google.com`) into IPv4 addresses.
-- **IP Address Validation**: Uses Python's built-in `ipaddress` library to validate target IPs and handle error exceptions gracefully.
-- **Network Metadata Info**: Displays target IP version and whether the address belongs to a public or private network range.
-- **Port Range Scanning**: Loops through a specified range of ports (from 1 to 65535) using socket connections with connection timeouts to avoid hanging.
-- **Keyboard Interrupt Handling**: Gracefully handles manual cancellation (`Ctrl+C`) and displays partial results.
-- **Scan Summary**: Displays the list of discovered open ports and the total elapsed time of the scan.
+Only scan systems and networks you own or have explicit permission to test. This project is intended to explain TCP connection checks and error handling, not to provide stealth, evasion, or exploitation features.
 
-## 🛠️ Usage
+## Features
 
-Run the script from your terminal:
+- Accepts an IPv4 address or resolvable hostname
+- Validates addresses with `ipaddress`
+- Validates port bounds from 1 to 65535
+- Uses `socket.connect_ex` with a one-second timeout
+- Records open ports and elapsed scan time
+- Handles `Ctrl+C` and prints partial results
 
-```bash
+## Usage
+
+```powershell
 python main.py
 ```
 
-### Example Walkthrough
+The program prompts for a target and an inclusive start/end port range. For a safe local test, use `127.0.0.1` and a small range containing a service you started yourself.
 
-```text
-Host Name : anaconda
-Local IP  : 192.168.197.1
-Enter Target IP Address or a domain name: scanme.nmap.org
-Domain Name : scanme.nmap.org
-IP Address  : 45.33.32.156
-IP Address : 45.33.32.156
-IP address version( v4 or v6):  4
-Status :  PUBLIC
-Enter start Port Number: 20
-Enter end Port Number: 80
-Start Port : 20
-End Port : 80
-start_time: 1785923849.1234
-Port 22 is OPEN
-Port 80 is OPEN
-end_time: 1785923910.5678
-Open Ports: [22, 80]
-Total Time: 61.4444 seconds
-```
+## Concepts demonstrated
 
-## ⚙️ Architecture
+- DNS resolution with `socket.gethostbyname`
+- IP metadata with `ipaddress.ip_address`
+- TCP sockets and connection return codes
+- Timeouts, cleanup in `finally`, and interruption handling
+- Measuring elapsed time
 
-The code is organized cleanly into modular functions:
-- `local_device_info()`: Obtains the local machine's hostname and network interface IP.
-- `resolve_domain(domain)`: Performs DNS resolution.
-- `validate_ip(ip)`: Verifies if a string is a valid IP format.
-- `display_ip_info(ip)`: Extracts network metadata via `ipaddress`.
-- `get_port_range()`: Prompts for, validates, and returns start and end port boundaries.
-- `check_port(ip, port)`: Connects using `socket.connect_ex()` with a 1-second timeout.
-- `main()`: Manages execution flow, tracks elapsed time, and handles exceptions / user interruptions.
+## Limitations
+
+- The scanner is IPv4-oriented because it creates an `AF_INET` socket.
+- Ports are checked sequentially, so large ranges can be slow.
+- Closed, filtered, and timed-out ports are not distinguished in the final summary.
+- Service detection, UDP scanning, concurrency, and result export are outside this learning exercise.

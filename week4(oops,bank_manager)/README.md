@@ -1,51 +1,51 @@
-# Bank Management System
+# Bank Manager
 
-A clean, robust, and professional Object-Oriented Python application implementing a complete Bank Management System with nested data structures and JSON persistence.
+An object-oriented Python learning project that models users, bank accounts, transfers, and transaction history. Data is serialized to JSON so the object graph can be rebuilt between runs.
+
+This is a domain-modeling exercise, not real banking software.
 
 ## Features
 
-- **User Management**: Creating users with name and email.
-- **Account Management**: Support for standard Accounts, `SavingsAccount` (with interest rate calculation), and `CurrentAccount` (with overdraft limit).
-- **Core Operations**: Deposits, withdrawals, and balance querying with property setters/getters.
-- **Funds Transfer**: Safe money transfers between accounts within the Bank, reusing withdrawal and deposit transaction logic.
-- **Transaction History**: Tracks every deposit, withdrawal, and transfer with unique transaction IDs and ISO timestamps.
-- **JSON Persistence**: Automatically saves and loads the complete Bank hierarchy (Bank -> Accounts -> Owner & Transactions) to and from `data/bank.json`.
-- **Validation & Exception Handling**: Prevents negative balances, duplicate account numbers, invalid transaction amounts, and handles empty/corrupted/missing JSON files gracefully.
+- Models users and accounts with separate classes
+- Supports base, savings, and current account types
+- Records deposits, withdrawals, and transfers as transactions
+- Uses UUIDs for transaction identifiers and ISO-formatted timestamps
+- Prevents duplicate account numbers and invalid transaction amounts
+- Saves and loads nested objects through `to_dict` and `from_dict` methods
 
-## Project Structure
+## Project structure
 
 ```text
-bank-management-system/
-│
-├── main.py          # Entry point and application test flow
-├── models.py        # Object-Oriented classes (User, Account, SavingsAccount, CurrentAccount, Bank, Transaction)
-├── storage.py       # Persistence logic (save_bank and load_bank)
-├── requirements.txt # Project dependency specification (standard library only)
-├── README.md        # Project documentation
-│
-└── data/
-    └── bank.json    # JSON database storing state of the bank
+|-- main.py          # Demonstration flow
+|-- models.py        # User, account, bank, and transaction classes
+|-- storage.py       # JSON persistence
+|-- data/bank.json   # Example persisted state
+|-- notes.txt        # OOP learning notes
+`-- requirements.txt # Standard-library note
 ```
 
-## How to Run
+## Run it
 
-To run the program, ensure you have Python 3 installed. Run the following command in your terminal:
+From this directory:
 
-```bash
+```powershell
 python main.py
 ```
 
-## Concepts Learned
+The current entry point runs a demonstration flow rather than an interactive menu.
 
-- **Classes & Objects**: Defining blueprints for different domain entities.
-- **Encapsulation**: Using properties and setters to protect internal state (e.g. balance constraints).
-- **Inheritance**: Subclassing `SavingsAccount` and `CurrentAccount` from the base `Account` class.
-- **Composition**: Storing `User` and `Transaction` instances inside `Account` instances.
-- **Serialization & Deserialization**: Transforming nested Python objects into JSON structures and reconstructing them back from dictionaries using `@classmethod` factories.
-- **Exception Handling**: Using custom validation and handling `FileNotFoundError` or `JSONDecodeError` to maintain application stability.
+## Concepts demonstrated
 
-## Future Improvements
+- Classes, constructors, properties, and validation
+- Inheritance for savings and current accounts
+- Composition between banks, accounts, owners, and transactions
+- Class and static methods
+- Serialization and deserialization of nested objects
+- JSON file handling and recovery from missing or invalid files
 
-- Add a graphical user interface (GUI) or interactive terminal-based CLI menu.
-- Integrate a relational database (SQLite/PostgreSQL) instead of JSON persistence.
-- Implement security controls like multi-factor authentication (MFA) for user accounts.
+## Limitations
+
+- It is an educational simulation with no authentication or real financial controls.
+- Currency values are represented with regular numeric types rather than a dedicated money model.
+- JSON storage is suitable for this exercise, not concurrent multi-user access.
+- The project does not yet include automated tests or an interactive CLI.

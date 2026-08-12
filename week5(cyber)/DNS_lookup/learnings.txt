@@ -1,0 +1,18 @@
+# What I Learned: DNS Lookup Tool
+
+In this project, I learned how to perform detailed DNS record resolution using Python's built-in `socket` module.
+
+## 🛡️ Key Cybersecurity Concepts
+
+### 1. DNS Record Types
+- **A Records (IPv4):** Resolves a domain name to its corresponding IPv4 address using `socket.gethostbyname()`.
+- **AAAA Records (IPv6):** Resolves a domain name to its IPv6 addresses. We query this explicitly using `socket.getaddrinfo()` with the family set to `socket.AF_INET6`.
+- **CNAME Records (Canonical Name):** Maps an alias name to the true, canonical domain name. This is retrieved using `socket.getaddrinfo()` with the `socket.AI_CANONNAME` flag.
+
+### 2. Deep Dive: `socket.getaddrinfo()`
+- While `gethostbyname()` only retrieves the primary IPv4 address, `getaddrinfo()` is a versatile function that retrieves a list of 5-tuples containing detailed socket configuration data (family, socket type, protocol, canonname, and address).
+- Using flags like `socket.AI_CANONNAME` allows us to extract the official hostname from the fourth element of the returned tuples.
+- Using `family=socket.AF_INET6` filters lookups specifically for IPv6 configurations.
+
+### 3. Graceful Flow Control
+- Handled empty entries, validated IP addresses directly to bypass queries, and integrated error boundaries (`socket.gaierror`) to capture failed lookups without causing app crashes.

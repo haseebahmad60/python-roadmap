@@ -1,3 +1,12 @@
+from pathlib import Path
+base_dir = Path(__file__).parent
+
+DEFAULT_FOLDER = base_dir / "test_files"
+LOG_FILE = base_dir / "organizer.log"
+REPORT_FILE = base_dir / "report.txt"
+DEFAULT_DRY_RUN = True  
+
+
 images = {
     ".jpg",
     ".png",

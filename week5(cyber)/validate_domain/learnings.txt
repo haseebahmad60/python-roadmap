@@ -1,0 +1,14 @@
+# What I Learned: Domain Validation
+
+In this project, I learned the basics of network target sanitization and DNS queries.
+
+## 🛡️ Key Cybersecurity Concepts
+
+### 1. DNS (Domain Name System) Lookup
+- DNS acts as the address book of the internet, converting human-readable hostnames (e.g. `google.com`) to IP addresses.
+- Sockets require IP addresses for connections, making DNS lookup the first step in network operations.
+
+### 2. Error Handling in Networking
+- Network lookups can fail due to connection issues, typos, or non-existent domains.
+- Python handles these using the `socket.gaierror` exception (getaddrinfo error).
+- Catching `socket.gaierror` prevents program crashes and allows the tool to display user-friendly error messages.

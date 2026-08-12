@@ -1,0 +1,22 @@
+# Python Roadmap — Week 6, Day 3 Learning Log
+
+## Key Concepts Learned Today
+
+### 1. API Endpoints & Parameters
+- **Path Parameters:** Structured directly inside the URL path (e.g., `/users/{username}`). They identify a specific resource.
+- **Query Parameters:** Added to the end of a URL using key-value pairs (e.g., `?latitude=30&longitude=70`). Used for filtering or passing optional query modifiers.
+
+### 2. HTTP Headers
+- **Request Headers:** Provide metadata about the client's request. Used `Accept: application/vnd.github+json` to tell GitHub the format of data we expect back.
+- **Response Headers:** Metadata sent back by the server. We inspected headers like `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset` to monitor our API allowance.
+
+### 3. Authentication & Security
+- **Authentication Concept:** Many APIs require a token (like a Personal Access Token) to access private info or raise rate limits. Used in the `Authorization: Bearer <token>` header format.
+- **Security Rule:** Never hardcode secret keys/tokens directly in files. Instead, fetch them dynamically from the host machine using environment variables (`os.environ.get("VARIABLE_NAME")`).
+
+### 4. Robust JSON Parsing
+- JSON `null` values automatically convert to Python `None`.
+- Used `dict.get("key", default)` and logical operators (e.g. `data.get("bio") or "not provided"`) to handle missing or optional fields safely without throwing `KeyError`.
+
+### 5. Architectural Separation
+- Keep networking logic (`requests.get`) separated from user interface logic (`print` / `input`). This makes testing easier and allows changing the interface (CLI to Web/API) later without rewrite.

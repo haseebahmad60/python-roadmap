@@ -1,30 +1,35 @@
-# 🌐 Python Networking Explorer
+# Week 5: Networking and Security Exercises
 
-A simple command-line utility built as part of the **Python Roadmap — Week 5 (Cybersecurity)**. This tool explores basic networking operations in Python, such as retrieving hostname information, identifying local IP addresses, and performing DNS lookup resolution on target domains.
+This week contains small educational tools for learning how Python interacts with DNS, IP addresses, TCP sockets, hashes, salts, and password rules.
 
-## 🧠 Concepts Learned
+## Projects
 
-### 1. Hostnames & Local IPs
-Every computer on a network has a **hostname** (a human-readable name) and an **IP address** (a logical address like `192.168.x.x` or `10.x.x.x` that indicates where it is on the local network).
-- **Python implementation**: 
-  - `socket.gethostname()` retrieves your system's hostname.
-  - `socket.gethostbyname(hostname)` converts that hostname into the matching IP address.
+| Project | Focus |
+| --- | --- |
+| `validate_domain` | Local host information, IPv4 lookup, and `socket.gaierror` handling |
+| `DNS_lookup` | IPv4, IPv6, and canonical-name resolution with the standard library |
+| `port_scanner` | Target validation and sequential TCP connection checks |
+| `password_hasher` | Random salts, byte encoding, SHA-256, and the limits of fast hashes |
+| `password_strength_checker` | Length and character-class checks with user feedback |
 
-### 2. DNS (Domain Name System)
-Computers communicate using IP addresses, but humans prefer domain names like `google.com`. DNS acts as the phonebook of the internet, resolving domain names into public IP addresses.
-- **Python implementation**: `socket.gethostbyname("google.com")` queries the configured DNS server to retrieve the IP address.
+## Responsible use
 
-### 3. Error Handling (`socket.gaierror`)
-If a domain does not exist, or the system is offline, looking up a name raises a `socket.gaierror` (Get Address Info error). We catch this to prevent program crashes.
+The networking tools are learning exercises, not stealth or exploitation tools. Only scan hosts and networks you own or have explicit permission to test. A port being open does not by itself indicate a vulnerability.
 
----
+The password examples are also educational. The SHA-256 exercise is not suitable for storing real user passwords; production systems should use a dedicated password-hashing function such as Argon2id, scrypt, or bcrypt through a maintained library.
 
-## 🛠️ How to Use
+## Concepts practiced
 
-1. Run the script:
-   ```bash
-   python main.py
-   ```
-2. The program will display your local hostname and IP address.
-3. Choose option `1` to resolve a domain, then enter a website name (e.g., `google.com` or `github.com`).
-4. Choose option `2` or enter `q` to quit the program.
+- DNS resolution and common lookup failures
+- IPv4 and IPv6 validation with `ipaddress`
+- TCP sockets, timeouts, and `connect_ex`
+- Cryptographically secure random bytes with `secrets`
+- Encoding binary salts for display
+- Explaining security limitations instead of overstating guarantees
+
+## Limitations
+
+- The port scanner is sequential and can be slow across large ranges.
+- DNS results depend on the operating system's configured resolver.
+- The password-strength checker uses simple rules rather than breach data or entropy estimation.
+- None of these exercises replaces established security tooling.

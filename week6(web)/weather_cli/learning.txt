@@ -1,0 +1,66 @@
+========================================================================
+💡 PYTHON ROADMAP: WEEK 6, DAY 1 — HTTP & API LEARNING NOTES
+========================================================================
+
+1. WHAT IS AN API?
+------------------
+API stands for Application Programming Interface. It acts as a contract
+between two software programs, allowing them to talk to each other.
+Instead of building a database of satellites or weather stations, our program
+simply asks a Weather API (the server) for the data, and the API returns it.
+
+2. WHAT IS HTTP & HTTPS?
+-------------------------
+- HTTP (Hypertext Transfer Protocol) is the protocol used to transmit data
+  over the web.
+- HTTPS is the secure version of HTTP, meaning the data is encrypted during
+  transit.
+- It sits on top of the TCP layer (which ensures packet delivery) and the
+  IP layer (which handles addressing).
+
+3. CLIENT-SERVER ARCHITECTURE (REQUEST -> RESPONSE)
+---------------------------------------------------
+- CLIENT: Your Python program (makes the request).
+- SERVER: The API server (processes the request and returns the response).
+- A response always contains metadata (headers, status codes) and a body
+  (usually JSON or HTML).
+
+4. HTTP METHODS (VERBS)
+------------------------
+These describe the intent of the request:
+- GET:    Retrieve data (e.g., fetch weather info).
+- POST:   Create or send data.
+- PUT:    Replace a resource entirely.
+- PATCH:  Modify/update part of a resource.
+- DELETE: Remove a resource.
+
+5. HTTP STATUS CODES
+--------------------
+Every response returns a 3-digit status code indicating the result:
+- 2xx (Success):       200 OK, 201 Created.
+- 4xx (Client Error):  400 Bad Request, 401 Unauthorized, 404 Not Found.
+- 5xx (Server Error):  500 Internal Server Error, 503 Service Unavailable.
+
+6. QUERY PARAMETERS
+--------------------
+Key-value pairs appended to the URL to filter or pass data.
+Example: /search?name=Multan&count=1
+In Python's `requests`, we pass these as a clean dictionary:
+    requests.get(url, params={"name": "Multan"})
+
+7. JSON (JAVASCRIPT OBJECT NOTATION)
+------------------------------------
+A lightweight data-interchange format.
+- In Python, we convert a JSON string response into a Python dictionary
+  or list using:
+      data = response.json()
+- We extract nested values using dictionary lookups: data["results"][0]["latitude"]
+
+8. TIMEOUTS & NETWORK ERRORS
+-----------------------------
+- ALWAYS set a timeout (e.g., timeout=5) so your code doesn't hang forever
+  if the API server goes offline.
+- Catch errors gracefully:
+  * requests.exceptions.Timeout (Server takes too long to respond)
+  * requests.exceptions.ConnectionError (No internet or domain DNS issue)
+  * requests.exceptions.RequestException (Base exception for all errors)
