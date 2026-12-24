@@ -1,0 +1,24 @@
+# What I Learned: Port Scanner (Part 1)
+
+Today I built the foundations of a port scanner and learned how Python interacts with target systems on a network level.
+
+## 🛡️ Key Cybersecurity Concepts
+
+### 1. IP Validation vs. String Parsing
+- Manual validation (like split('.') and checking ranges) is error-prone and hard.
+- Using Python's built-in `ipaddress` module guarantees RFC-compliant verification.
+- We learned that network addresses have properties:
+  - **Private IPs** (`is_private`): Internal networks (like `192.168.x.x`), invisible to the public internet.
+  - **Loopback IPs** (`is_loopback`): Resolves to the local host machine itself (`127.0.0.1`).
+
+### 2. DNS Resolution
+- Target machines are often specified by names (domain names).
+- Sockets need IP addresses to initiate low-level handshakes.
+- Python handles DNS translation using `socket.gethostbyname()`.
+
+### 3. Socket Handshakes
+- Checking if a port is open is equivalent to seeing if a TCP handshake completes.
+- Instead of using `socket.connect()`, which raises exception crashes on closed ports, we use `socket.connect_ex()`.
+- `connect_ex` returns an error status code:
+  - `0`: Handshake succeeded (Port is **OPEN**).
+  - Any non-zero value (like connection refused/timeout): Port is **CLOSED**.

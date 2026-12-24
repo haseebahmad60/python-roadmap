@@ -1,65 +1,77 @@
 # Python Roadmap
 
-A learning repository for practicing Python fundamentals through small projects, notes, and exercises. The current work focuses on core syntax, functions, file storage, JSON, modules, and simple command-line programs.
+[![CI](https://github.com/haseebahmad60/python-roadmap/actions/workflows/ci.yml/badge.svg)](https://github.com/haseebahmad60/python-roadmap/actions/workflows/ci.yml)
 
-## Overview
+A week-by-week record of my Python learning, built around small command-line projects rather than isolated syntax exercises. The repository shows my progression from functions and JSON persistence to automation, object-oriented design, networking, and HTTP APIs.
 
-This repository documents my Python learning path week by week. It is not presented as a production application; it is a transparent record of practice, iteration, and growth.
+This is a learning portfolio, not a production-ready package. Each project keeps its original source code and includes notes about the concepts I practiced and the limitations I still need to address.
 
-## Current Project
+## Project index
 
-Week 1 contains a small **student management CLI** that stores student records in JSON and supports adding, listing, searching, updating, and removing students.
+| Week | Project | What it demonstrates |
+| --- | --- | --- |
+| 1 | [Student Manager](week1%28student_manager%29/) | Modules, functions, input validation, and JSON persistence |
+| 2 | [Automation and Scripting](week2%28automation%2Cscripting%29/) | File organization, backups, `pathlib`, `shutil`, logging, and `argparse` |
+| 3 | [CLI To-Do Manager](week3%28To_Do_manager%28CLI%29/) | Command-line flags, custom exceptions, filtering, and JSON storage |
+| 4 | [Bank Manager](week4%28oops%2Cbank_manager%29/) | Classes, inheritance, composition, transactions, and object serialization |
+| 5 | [Networking and Security Exercises](week5%28cyber%29/) | DNS resolution, IP validation, TCP sockets, hashing, and password-strength rules |
+| 6 | [HTTP and API Clients](week6%28web%29/) | HTTP requests, query parameters, JSON parsing, timeouts, and API error handling |
 
-```text
-python-roadmap/
-├── data/
-│   └── students.json
-└── week1/
-    ├── main.py
-    ├── models.py
-    ├── storage.py
-    ├── student_manager.py
-    ├── notes.txt
-    └── README.md
+## Strongest examples
+
+### Bank Manager
+
+The most substantial object-oriented project in the roadmap. It models users, accounts, account types, transfers, and transaction history, then saves and rebuilds the object graph with JSON.
+
+### Automation utilities
+
+The file organizer and backup utility use practical command-line options, dry-run modes, filesystem operations, logs, and reports. They are small, but they solve concrete automation tasks.
+
+### Networking and API exercises
+
+The later weeks move beyond local files into DNS, TCP connections, and public HTTP APIs. These projects demonstrate careful handling of invalid input and common network failures.
+
+## Requirements
+
+- Python 3.12 or newer. The Week 5 password hasher uses f-string syntax that older versions reject.
+- Most projects use only the Python standard library.
+- The Week 6 API clients require `requests`; install dependencies from each project's `requirements.txt`.
+
+Run a project from its own directory so its relative data paths resolve correctly. For example:
+
+```powershell
+cd "week4(oops,bank_manager)"
+python main.py
 ```
 
-## Skills Practiced
+Every project directory contains its own usage instructions.
 
-- Python functions and modules
-- Basic input validation
-- Working with dictionaries and lists
-- Reading and writing JSON files
-- Separating storage logic from application logic
-- Building a command-line menu
-- Documenting concepts while learning
+Run the tests from the repository root with `pip install pytest` and `python -m pytest`.
 
-## Run Week 1
+## Concepts covered
 
-```bash
-git clone https://github.com/haseebahmad60/python-roadmap.git
-cd python-roadmap
-python week1/main.py
-```
+- Python functions, modules, collections, and exceptions
+- File handling with `pathlib`, JSON, and generated reports
+- Command-line interfaces with `argparse`
+- Object-oriented design, inheritance, composition, and properties
+- Network programming with `socket` and `ipaddress`
+- HTTP requests, status codes, timeouts, and JSON APIs
+- Basic security concepts including salts, hashing, and password-strength checks
 
-The program opens an interactive menu in the terminal.
+## Current limitations
 
-## Learning Notes
+- Only the Week 4 bank manager has automated tests so far.
+- Several command-line interfaces are interactive and are not packaged for installation.
+- JSON files are used as lightweight learning storage rather than as concurrent databases.
+- The networking and security tools are educational and should only be used on systems where testing is authorized.
 
-The repository includes handwritten notes alongside code. These notes are part of the learning process and help show how concepts are understood over time.
+## Next steps
 
-## Roadmap
+- Extend the tests to the other projects.
+- Improve packaging and consistent project entry points.
+- Add a small backend API project with validation, persistence, and integration tests.
+- Continue documenting debugging decisions and tradeoffs as projects become more complex.
 
-- Improve formatting with a standard Python formatter
-- Add tests for student manager functions
-- Move the CLI loop behind a `main()` function
-- Add clearer error messages and duplicate handling
-- Add Week 2 exercises for OOP and exception handling
-- Add a project index as more weeks are completed
+## Repository organization
 
-## Recruiter Note
-
-This repository is best read as a learning journal. It shows current Python practice and should become stronger as more weeks, tests, and small projects are added.
-
-## License
-
-No license has been selected yet.
+Generated logs, reports, bytecode caches, virtual environments, and backup output are excluded through `.gitignore`. Sample JSON and fixture files remain where they help demonstrate a project.
