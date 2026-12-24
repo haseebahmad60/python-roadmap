@@ -5,8 +5,8 @@
             "account_type": "SavingsAccount",
             "account_number": "SAV001",
             "owner": {
-                "name": "Mohd Sairaj",
-                "email": "sairaj@gmail.com"
+                "name": "Sample User",
+                "email": "sample@example.com"
             },
             "balance": 1559.25,
             "transactions": [
@@ -46,7 +46,7 @@
             "account_number": "CUR002",
             "owner": {
                 "name": "Alice Smith",
-                "email": "alice@gmail.com"
+                "email": "alice@example.com"
             },
             "balance": 1100.0,
             "transactions": [

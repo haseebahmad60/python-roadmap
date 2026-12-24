@@ -14,12 +14,12 @@ def main():
         print("\nInitializing fresh bank data...")
         
         # User 1 and Savings Account
-        user1 = User("Mohd Sairaj", "sairaj@gmail.com")
+        user1 = User("Sample User", "sample@example.com")
         savings = SavingsAccount("SAV001", user1, balance=2000.0, interest_rate=0.05)
         bank.add_account(savings)
         
         # User 2 and Current Account
-        user2 = User("Alice Smith", "alice@gmail.com")
+        user2 = User("Alice Smith", "alice@example.com")
         current = CurrentAccount("CUR002", user2, balance=500.0, overdraft_limit=300.0)
         bank.add_account(current)
         
@@ -36,7 +36,7 @@ def main():
     # Task 2: Testing Duplicate Account Number Protection
     print("\n--- Testing Duplicate Account Protection ---")
     try:
-        duplicate_user = User("Imposter", "imposter@gmail.com")
+        duplicate_user = User("Imposter", "imposter@example.com")
         duplicate_account = Account("SAV001", duplicate_user, balance=100.0)
         bank.add_account(duplicate_account)
     except ValueError as e:
@@ -82,4 +82,4 @@ def main():
     print("Bank data saved successfully. Run the program again to confirm all values persist!")
 
 if __name__ == "__main__":
-    main()
+    main()

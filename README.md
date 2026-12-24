@@ -1,5 +1,7 @@
 # Python Roadmap
 
+[![CI](https://github.com/haseebahmad60/python-roadmap/actions/workflows/ci.yml/badge.svg)](https://github.com/haseebahmad60/python-roadmap/actions/workflows/ci.yml)
+
 A week-by-week record of my Python learning, built around small command-line projects rather than isolated syntax exercises. The repository shows my progression from functions and JSON persistence to automation, object-oriented design, networking, and HTTP APIs.
 
 This is a learning portfolio, not a production-ready package. Each project keeps its original source code and includes notes about the concepts I practiced and the limitations I still need to address.
@@ -31,7 +33,7 @@ The later weeks move beyond local files into DNS, TCP connections, and public HT
 
 ## Requirements
 
-- Python 3.12 or newer is recommended for the full repository; several earlier exercises also run on older Python 3 releases.
+- Python 3.12 or newer. The Week 5 password hasher uses f-string syntax that older versions reject.
 - Most projects use only the Python standard library.
 - The Week 6 API clients require `requests`; install dependencies from each project's `requirements.txt`.
 
@@ -43,6 +45,8 @@ python main.py
 ```
 
 Every project directory contains its own usage instructions.
+
+Run the tests from the repository root with `pip install pytest` and `python -m pytest`.
 
 ## Concepts covered
 
@@ -56,14 +60,14 @@ Every project directory contains its own usage instructions.
 
 ## Current limitations
 
-- The projects do not yet have an automated test suite.
+- Only the Week 4 bank manager has automated tests so far.
 - Several command-line interfaces are interactive and are not packaged for installation.
 - JSON files are used as lightweight learning storage rather than as concurrent databases.
 - The networking and security tools are educational and should only be used on systems where testing is authorized.
 
 ## Next steps
 
-- Add focused unit tests for pure business-logic functions.
+- Extend the tests to the other projects.
 - Improve packaging and consistent project entry points.
 - Add a small backend API project with validation, persistence, and integration tests.
 - Continue documenting debugging decisions and tradeoffs as projects become more complex.

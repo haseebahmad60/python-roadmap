@@ -99,7 +99,6 @@ def is_common_password(password):
         "1234567890",
         "12345678901",
         "qwerty",
-        "nigger",
         "admin",
         "letmein",
     ]
